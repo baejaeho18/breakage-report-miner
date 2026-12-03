@@ -88,7 +88,7 @@ SUBS = [
 ]
 
 # Subtitles follow the spoken language (Korean); set SUB_LANG = "en" for English subtitles.
-SUB_LANG = "ko"
+SUB_LANG = "en"
 if SUB_LANG == "ko":
     from subs_ko import SUBS_KO as SUBS  # noqa: E402,F811
 
