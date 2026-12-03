@@ -87,9 +87,14 @@ SUBS = [
     (205.6, 209.3, "Thank you."),
 ]
 
+# Subtitles follow the spoken language (Korean); set SUB_LANG = "en" for English subtitles.
+SUB_LANG = "ko"
+if SUB_LANG == "ko":
+    from subs_ko import SUBS_KO as SUBS  # noqa: E402,F811
+
 
 def draw_sub_en(d: ImageDraw.ImageDraw, s: str):
-    lines = textwrap.wrap(s, 78)
+    lines = textwrap.wrap(s, 46 if SUB_LANG == "ko" else 78)
     y = H - 24 - 30 * len(lines)
     d.rectangle([0, y - 12, W, H], fill=(0, 0, 0))
     for i, l in enumerate(lines):
