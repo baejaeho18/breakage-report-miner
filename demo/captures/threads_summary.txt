@@ -1,0 +1,3 @@
+threads: 53   comments: 256   fix commits: 111
+maintainer labels: {'other_list': 19, 'EasyList': 8, 'EasyPrivacy': 10}
+commit repos: {'uBlockOrigin/uAssets': 38, 'easylist/easylist': 41, 'AdguardTeam/AdguardFilters': 29, 'easylist/ruadlist': 1, 'gorhill/uBlock': 2}

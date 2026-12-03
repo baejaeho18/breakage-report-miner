@@ -1,0 +1,31 @@
+{
+  "culprit_list": "unknown",
+  "culprit_resource": null,
+  "suspected_filter": null,
+  "proposed_fix_filters": [
+    "@@||first-party-js.datadome.co^$script,domain=areariservata.subito.it",
+    "@@||areariservata.subito.it^$xhr,domain=areariservata.subito.it"
+  ],
+  "mixed_script_hypothesis": "unclear",
+  "reasoning": "The report gives only a symptom and no logger output: submitting the form at areariservata.subito.it/login_form silently reloads the login page, with no error shown, and disabling uBO fixes it. A silent reload-on-submit (rather than a missing form) points at a blocked request issued during the POST/verification step rather than at a cosmetic rule, so the two plausible shapes are (a) a bot-protection/anti-fraud script that must run for the credential POST to be accepted, as in #28983 where EasyPrivacy's block of the DataDome first-party-js script made the Ubisoft login gate unusable and a $script exception scoped to the login host fixed it, and (b) an identity/session verification endpoint blocked by a tracking rule, as in #34237 where EasyPrivacy's /identity/token/verify?browser_id= rule stopped the delfi.ee login from working. Subito.it is an Italian classifieds site whose login sits on a dedicated subdomain, which matches both patterns, but the thread contains no evidence naming a vendor, endpoint, or list, so culprit_list stays unknown and culprit_resource null. The proposed filters are candidate exceptions for hypothesis (a) and for a first-party XHR being caught by a generic rule; both are scoped to areariservata.subito.it and should only be committed after the logger confirms the actual blocked request. mixed_script is unclear because nothing in the report shows the blocked resource serving both a login role and a tracking/ad role.",
+  "cited_cases": [
+    28983,
+    34237
+  ],
+  "next_debug_steps": [
+    "Ask the reporter for uBO's logger output (third-party-filtered view) captured across the full login attempt, including the moment the page reloads, so the blocked request and the exact filter + list are identified.",
+    "Ask whether the reload still happens with only EasyPrivacy disabled, then only AdGuard lists, then only the Italian regional list, to bisect which list owns the rule.",
+    "Ask for the browser devtools Network tab (preserve log enabled) for the login POST, to see whether the POST itself is blocked, returns an error/challenge response, or succeeds but is followed by a redirect back to /login_form.",
+    "Check the devtools Console for script errors or a failed bot-protection/captcha challenge during submit.",
+    "Confirm the breakage persists with a fresh uBO profile using only stock lists, ruling out custom rules and interference from Cookie AutoDelete clearing the session cookie on submit.",
+    "Once the blocked URL is known, verify it is the minimal fix by testing a single scoped exception before proposing a broader one."
+  ],
+  "confidence": 0.25
+}
+retrieved: [28983, 25013, 28164, 25398, 34237] | cited: [28983, 34237] | cited-but-not-retrieved: []
+
+[ground truth] label: EasyPrivacy | fix commits: ['https://github.com/easylist/easylist/commit/f7f211126f1a7fd0a768306459daf600a40ec5d9', 'https://github.com/AdguardTeam/AdguardFilters/commit/03230a8a68da603436052ac4ebba3e37c3dfd49c']
+  +
+  + @@||dd.subito.it.first-party-js.datadome.co^$script,xmlhttprequest,domain=areariservata.subito.it
+  +
+  + @@||dd.subito.it.first-party-js.datadome.co^$script,xmlhttprequest,domain=areariservata.subito.it

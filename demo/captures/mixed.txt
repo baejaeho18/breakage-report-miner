@@ -1,0 +1,6 @@
+- Cxense/PIANO `cx.js` + `cx.cce.js` + `api.cxense.com/public/widget/data`: the same vendor stack performs beh
+- DataDome `*.first-party-js.datadome.co`: fingerprinting/bot-detection signals plus the validation token the 
+- Analytics scripts/endpoints inside the authentication and interaction path: GA `mp/collect` whose cancellati
+- Google Tag Manager as a functional code host: injecting the PDF menu links, and (per the reporter's analysis
+- ShareThis `buttons.js`: a tracking/sharing SDK whose `stLight` global was referenced by the page's own produ
+- Piano identity endpoints gating auth/paywall UI: `auth.piano.delfi.ee/id/api/v1/identity/token/verify?browse

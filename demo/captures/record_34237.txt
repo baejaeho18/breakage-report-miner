@@ -1,0 +1,21 @@
+{
+  "site": "delfi.ee",
+  "broken_feature": "login_auth",
+  "culprit_list": "EasyPrivacy",
+  "culprit_filter": "/identity/token/verify?browser_id=",
+  "culprit_resource": "auth.piano.delfi.ee/id/api/v1/identity/token/verify",
+  "culprit_resource_kind": "api_endpoint",
+  "fix_type": "rule_removed_or_narrowed",
+  "fix_filters": [
+    "- /identity/token/verify?browser_id=",
+    "/identity/token/verify?browser_id=$badfilter"
+  ],
+  "mixed_script": "unclear"
+}
+evidence:
+  - symptom : With uBO enabled, the URL provided above does not display the login form. Disabling uBO fi
+  - culprit_list : Issue is caused by a rule in EasyPrivacy that was introduced in commit
+  - culprit_filter : /identity/token/verify?browser_id=
+  - mixed_script : the blocked URL might containg tracking in the form of parameters, including 'browser_id',
+  - fix_type : The same issue for the very `https://slate.com/sign-in` as well. I'll remove the entry. Pi
+verify: {"evidence_total": 5, "evidence_grounded": 5, "ungrounded_quotes": [], "has_patch": true, "fix_filters_in_patch": 1, "fix_filters_total": 2, "resource_domain_in_patch": false, "list_matches_label": true}

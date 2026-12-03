@@ -1,0 +1,16 @@
+.venv/
+__pycache__/
+*.pyc
+.env
+data/cache/
+data/raw/
+report/*.aux
+report/*.log
+report/*.out
+reports/run_log*.txt
+*.log
+submission/
+demo/demo.mp4
+report/
+demo/voice/
+demo/*.mp4
